@@ -1,0 +1,17 @@
+<h2>Catalogo Videogiochi </h2>
+
+<div class="container">
+  @for (g of myGames; track g.titolo) {
+    <div 
+      class="card" 
+      [style.background-color]="g.completato ? '#d4edda' : '#f8d7da'"
+      (click)="select(g)">
+      <h4>{{ g.titolo }}</h4>
+      <p>Genere: {{ g.genere }}</p>
+    </div>
+  }
+</div>
+
+@if (selectedGame) {
+  <app-game-detail [game]="selectedGame"></app-game-detail>
+}
